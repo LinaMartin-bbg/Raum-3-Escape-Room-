@@ -1,0 +1,508 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape Room - Raum 3 SitzplÃ¤tze im Kino</title>
+<style>
+:root{
+  --bg:#08090F;--panel:rgba(14,16,28,.96);--text:#DDE0F5;--muted:#8892B8;
+  --gold:#C9A84C;--green:#25D07A;--amber:#F0A020;--red:#D83A3A;--teal:#22C4D8;
+  --line:rgba(201,168,76,.15);--sh:0 20px 70px rgba(0,0,0,.80);--r:13px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:"Segoe UI",system-ui,sans-serif;color:var(--text);
+  background:
+    linear-gradient(rgba(0,0,0,.32),rgba(0,0,0,.50)),
+    radial-gradient(ellipse 780px 520px at 7% 8%,rgba(201,168,76,.18),transparent 58%),
+    radial-gradient(ellipse 680px 450px at 91% 4%,rgba(37,208,122,.09),transparent 58%),
+    radial-gradient(ellipse 760px 520px at 52% 105%,rgba(90,60,210,.16),transparent 60%),
+    linear-gradient(165deg,#09080D,#050510 52%,#020207);
+  padding:20px;overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0,rgba(255,255,255,.022) 1px,transparent 1px,transparent 4px);opacity:.6}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  linear-gradient(90deg,transparent 0 47%,rgba(201,168,76,.12) 49%,transparent 52% 100%),
+  linear-gradient(0deg,transparent 0 47%,rgba(201,168,76,.10) 49%,transparent 52% 100%);
+  background-size:110px 110px;mask-image:radial-gradient(circle at 50% 35%,#000,transparent 84%);opacity:1}
+.mysteryBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.mysteryBg::before{content:"";position:absolute;inset:-80px;background:
+  radial-gradient(circle at 16% 18%,rgba(201,168,76,.22),transparent 15%),
+  radial-gradient(circle at 86% 14%,rgba(201,168,76,.20),transparent 13%),
+  radial-gradient(circle at 12% 82%,rgba(37,208,122,.10),transparent 18%),
+  radial-gradient(circle at 84% 84%,rgba(90,60,210,.16),transparent 18%),
+  radial-gradient(circle at 50% 50%,transparent 36%,rgba(0,0,0,.55) 82%);
+  opacity:.55}
+.mysteryBg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(201,168,76,.22) 2px,transparent 2px),
+  linear-gradient(0deg,rgba(201,168,76,.16) 2px,transparent 2px);
+  background-size:74px 74px;opacity:.20;transform:rotate(-7deg) scale(1.08)}
+.glyph{position:absolute;color:rgba(244,222,145,.24);font-family:"Times New Roman",serif;font-weight:900;text-shadow:0 0 26px rgba(201,168,76,.24);user-select:none}
+.g1{left:3%;top:17%;font-size:150px;transform:rotate(-14deg)}
+.g2{right:5%;top:17%;font-size:126px;transform:rotate(12deg)}
+.g3{left:6%;bottom:9%;font-size:165px;transform:rotate(8deg)}
+.g4{right:9%;bottom:14%;font-size:142px;transform:rotate(-10deg)}
+.g5{left:42%;top:5%;font-size:96px;transform:rotate(18deg)}
+.mazeMark{position:absolute;border:3px solid rgba(201,168,76,.26);box-shadow:0 0 36px rgba(201,168,76,.14),inset 0 0 22px rgba(201,168,76,.05)}
+.m1{width:300px;height:300px;left:-82px;top:220px;border-radius:50%;clip-path:polygon(0 0,100% 0,100% 40%,58% 40%,58% 70%,100% 70%,100% 100%,0 100%)}
+.m2{width:370px;height:210px;right:-105px;top:330px;border-radius:12px;transform:rotate(18deg)}
+.m3{width:250px;height:350px;left:46%;bottom:-165px;border-radius:12px;transform:rotate(-21deg)}
+.lockMark{position:absolute;width:190px;height:160px;right:22%;top:230px;border:4px solid rgba(201,168,76,.24);border-radius:18px;box-shadow:0 0 36px rgba(201,168,76,.10)}
+.lockMark::before{content:"";position:absolute;left:42px;top:-72px;width:92px;height:86px;border:4px solid rgba(201,168,76,.24);border-bottom:0;border-radius:58px 58px 0 0}
+.lockMark::after{content:"";position:absolute;left:84px;top:57px;width:26px;height:52px;background:rgba(201,168,76,.22);clip-path:polygon(50% 0,78% 34%,65% 100%,35% 100%,22% 34%)}
+.wrap{max-width:980px;margin:0 auto;position:relative;z-index:1}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 24px;border:1px solid rgba(201,168,76,.30);border-radius:var(--r);background:linear-gradient(140deg,rgba(16,15,24,.98),rgba(6,7,14,.96));box-shadow:0 22px 80px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.025);margin-bottom:14px;position:sticky;top:12px;z-index:20;overflow:hidden}
+header::before{content:"";position:absolute;inset:-1px;background:radial-gradient(360px 180px at 20% 18%,rgba(201,168,76,.20),transparent 62%),linear-gradient(90deg,rgba(201,168,76,.16),rgba(37,208,122,.05),rgba(201,168,76,.12));filter:blur(18px)}
+header::after{content:"";position:absolute;inset:9px;border:1px solid rgba(201,168,76,.18);border-radius:10px;pointer-events:none}
+header>*{position:relative;z-index:1}
+.hMain{display:flex;align-items:center;gap:14px;min-width:0}
+.headerImg{width:260px;height:146px;border-radius:12px;border:1px solid rgba(201,168,76,.45);background:#120809;box-shadow:0 16px 42px rgba(0,0,0,.52),0 0 28px rgba(201,168,76,.14);flex:0 0 auto;display:block;overflow:hidden}
+.cinemaPhoto{width:100%;height:100%;display:block;object-fit:cover}
+.hLeft{display:flex;flex-direction:column;gap:3px}
+.hTitle{font-size:clamp(18px,2.3vw,28px);font-weight:900;letter-spacing:.09em;text-transform:uppercase;background:linear-gradient(90deg,#F6F0D7,var(--gold),#8F6F2B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-shadow:0 0 24px rgba(201,168,76,.18)}
+.hSub{font-size:12px;color:var(--muted)}
+.hRight{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:11px;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green)}
+.timerD{font-family:"Courier New",monospace;font-size:21px;font-weight:700;letter-spacing:.13em}
+.fuseBox{margin-bottom:14px;padding:10px 14px;border:1px solid rgba(255,255,255,.055);border-radius:11px;background:rgba(0,0,0,.18);box-shadow:var(--sh)}
+.fuseTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.fuseLabel{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-family:"Courier New",monospace}
+.fuseTrack{height:10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.fuseBar{height:100%;transform-origin:right;transform:scaleX(1);transition:transform .25s linear,background .25s;background:linear-gradient(90deg,rgba(37,208,122,.95),rgba(37,208,122,.65))}
+.fuseBar.orange{background:linear-gradient(90deg,rgba(240,160,32,.95),rgba(240,160,32,.58))}
+.fuseBar.red{background:linear-gradient(90deg,rgba(216,58,58,.95),rgba(216,58,58,.58))}
+.fuseMarks{display:flex;justify-content:space-between;margin-top:4px;font-family:"Courier New",monospace;font-size:10px}
+.mS{color:rgba(37,208,122,.9);font-weight:700}.mA{color:rgba(240,160,32,.9);font-weight:700}.mE{color:rgba(216,58,58,.9);font-weight:700}
+.card{border:1px solid rgba(201,168,76,.20);border-radius:var(--r);background:linear-gradient(155deg,rgba(12,13,23,.84),rgba(5,6,13,.74)),radial-gradient(420px 180px at 90% 0%,rgba(201,168,76,.08),transparent 60%);box-shadow:0 20px 70px rgba(0,0,0,.64),inset 0 0 0 1px rgba(255,255,255,.018);backdrop-filter:blur(1px);padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:14px;right:14px;top:9px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.35),transparent);pointer-events:none}
+.card::after{content:"";position:absolute;right:12px;bottom:10px;width:54px;height:54px;border-right:1px solid rgba(201,168,76,.30);border-bottom:1px solid rgba(201,168,76,.30);opacity:.75;pointer-events:none}
+.roomIntro{margin-bottom:14px}.roomIntroText{max-width:780px}
+.roomTag{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;border:1px solid rgba(201,168,76,.24);background:rgba(201,168,76,.045);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:rgba(235,218,170,.9);margin-bottom:11px}
+.gsig{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 7px var(--green)}
+h2{font-size:17px;margin-bottom:8px}
+p{line-height:1.55;color:rgba(221,224,245,.91);font-size:14px}
+.mission p{margin-top:7px}
+.miniTask{padding:11px 13px;border-radius:10px;border:1px solid rgba(201,168,76,.18);background:rgba(201,168,76,.045);font-size:13px;line-height:1.45;color:rgba(235,228,204,.92)}
+.stage{display:none}.stage.open{display:block}.stage.solved{display:block;border-color:rgba(37,208,122,.28)}
+.stage.solved .roomTag{border-color:rgba(37,208,122,.25);color:rgba(190,255,220,.9)}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:14px 0}
+.field{display:flex;flex-direction:column;gap:5px;min-width:180px;flex:1}
+label,.label{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+input[type=text],input[type=number]{padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.11);background:rgba(0,0,0,.28);color:var(--text);font-size:16px;outline:none;font-family:"Courier New",monospace}
+input:focus{border-color:rgba(37,208,122,.48);box-shadow:0 0 0 3px rgba(37,208,122,.09)}
+.btn{padding:10px 16px;border-radius:11px;border:1px solid rgba(255,255,255,.11);font-weight:700;cursor:pointer;font-size:13px;transition:filter .13s,transform .09s}
+.btn:hover{filter:brightness(1.09)}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.48;cursor:not-allowed;filter:none}
+.bP{background:linear-gradient(135deg,rgba(37,208,122,.86),rgba(18,172,96,.68));color:#031008;box-shadow:0 7px 22px rgba(37,208,122,.16)}
+.bS{background:linear-gradient(135deg,rgba(123,93,184,.86),rgba(88,58,156,.68));color:#fff;box-shadow:0 7px 22px rgba(123,93,184,.16)}
+.bG{background:rgba(255,255,255,.045);color:rgba(221,224,245,.82);box-shadow:none;border-color:rgba(255,255,255,.09)}
+.helpBtns{display:flex;gap:10px;flex-wrap:wrap;margin:13px 0}
+.helpPanel{display:none;margin:8px 0 12px;padding:12px 14px;border-radius:10px;border:1px solid rgba(240,160,32,.22);background:rgba(240,160,32,.055);color:rgba(255,230,190,.9);font-size:13px;line-height:1.55}
+.helpPanel.open{display:block}
+.choice{display:block;margin:10px 0;padding:12px 13px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.025);cursor:pointer;color:rgba(221,224,245,.9);font-size:14px;line-height:1.45;text-transform:none;letter-spacing:0;font-weight:400}
+.choice input{margin-right:8px;transform:translateY(1px)}
+.msg{margin-top:9px;font-size:13px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);color:var(--muted);min-height:34px}
+.msg.ok{border-color:rgba(37,208,122,.28);background:rgba(37,208,122,.065);color:rgba(190,255,220,.9)}
+.msg.err{border-color:rgba(216,58,58,.28);background:rgba(216,58,58,.065);color:rgba(255,205,205,.9)}
+.codeDisp{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-top:13px}
+.codeIntro{margin-top:14px;padding:10px 12px;border-radius:10px;border:1px solid rgba(201,168,76,.18);background:rgba(0,0,0,.22);color:rgba(235,228,204,.92);font-size:13px;line-height:1.5}
+.codeCell{padding:10px;border:1px dashed rgba(201,168,76,.34);border-radius:11px;background:rgba(201,168,76,.045);text-align:center;box-shadow:inset 0 0 18px rgba(201,168,76,.025)}
+.codeLabel{font-size:10px;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}
+.codeVal{font-family:"Courier New",monospace;font-size:19px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.18);margin-top:3px}
+.codeVal.rev{color:#F4DE91;text-shadow:0 0 18px rgba(201,168,76,.34)}
+.mathBox{margin:12px 0;padding:16px 20px;border-radius:13px;background:linear-gradient(135deg,rgba(201,168,76,.065),rgba(255,255,255,.018));border:1px solid rgba(201,168,76,.22);border-left:3px solid var(--gold);overflow-x:auto;box-shadow:inset 0 0 20px rgba(201,168,76,.035)}
+.term{font-family:"Courier New",monospace;font-size:17px;color:#fff;line-height:1.7}
+.workSteps{display:grid;gap:9px;margin:12px 0}
+.workStep{padding:11px 13px;border-radius:10px;border:1px solid rgba(201,168,76,.16);background:rgba(201,168,76,.045);font-size:14px;line-height:1.5;color:rgba(221,224,245,.9)}
+.tableWrap{margin:14px 0;border-radius:12px;border:1px solid rgba(201,168,76,.18);background:rgba(0,0,0,.20);padding:12px;overflow:auto;box-shadow:inset 0 0 24px rgba(0,0,0,.35)}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:14px}
+th,td{padding:14px 16px;text-align:center;border:1px solid rgba(221,224,245,.12)}
+th{background:rgba(201,168,76,.12);color:#F4DE91;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+td:first-child,th:first-child{text-align:left}
+td{background:rgba(255,255,255,.025);font-family:"Courier New",monospace;font-size:16px;color:rgba(221,224,245,.94)}
+.mission{background:linear-gradient(155deg,rgba(16,17,29,.97),rgba(7,8,17,.94)),repeating-linear-gradient(45deg,rgba(201,168,76,.035) 0,rgba(201,168,76,.035) 1px,transparent 1px,transparent 16px)}
+.overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.84);padding:18px}
+.overlay.show{display:flex}
+.ovCard{width:min(640px,94vw);border-radius:18px;border:1px solid rgba(255,255,255,.11);background:linear-gradient(155deg,rgba(12,15,26,.97),rgba(6,8,17,.96));box-shadow:0 36px 130px rgba(0,0,0,.85);padding:22px;position:relative;overflow:hidden}
+.ovCard.fail{background:linear-gradient(155deg,rgba(18,6,6,.98),rgba(9,4,4,.97))}
+.ovTitle{font-size:20px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px}
+.ovTitle.good{color:var(--green)}.ovTitle.bad{color:var(--red)}
+.ovText{color:rgba(221,224,245,.88);line-height:1.6;font-size:14px}
+.confettiLayer{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confettiPiece{position:absolute;top:-18px;width:9px;height:14px;border-radius:2px;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:.05}}
+.startCover{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at center,rgba(201,168,76,.14),rgba(0,0,0,.82) 58%,rgba(0,0,0,.95)),linear-gradient(165deg,#09080D,#050510 52%,#020207)}
+.startCover.hide{display:none}
+.doorScene{width:min(860px,94vw);min-height:min(680px,92vh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;position:relative}
+.doorScene::before{content:"";position:absolute;inset:20px;border:1px solid rgba(201,168,76,.25);border-radius:18px;box-shadow:0 0 70px rgba(201,168,76,.12);pointer-events:none}
+.bigDoor{width:min(360px,70vw);height:min(520px,62vh);border-radius:12px 12px 4px 4px;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 18%,rgba(255,255,255,.08) 50%,rgba(0,0,0,.28)),linear-gradient(180deg,#8a6736,#4b2d19 58%,#2b160d);border:10px solid #25150d;box-shadow:0 28px 90px rgba(0,0,0,.88),0 0 55px rgba(201,168,76,.22);position:relative;display:flex;align-items:center;justify-content:center}
+.bigDoor::before{content:"";position:absolute;inset:24px;border:3px solid rgba(40,20,9,.78);box-shadow:inset 0 0 0 2px rgba(201,168,76,.16)}
+.bigDoor::after{content:"";position:absolute;right:34px;top:50%;width:19px;height:19px;border-radius:50%;background:#d1a84f;box-shadow:0 0 18px rgba(201,168,76,.7);border:3px solid #211109}
+.doorQuestion{font-family:Georgia,serif;font-size:clamp(150px,24vw,260px);font-weight:900;color:#16100b;text-shadow:0 0 0 #000,0 0 22px rgba(201,168,76,.75);-webkit-text-stroke:4px #e7c678;position:relative;z-index:1;line-height:1}
+.coverTitle{font-size:clamp(24px,4vw,42px);font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#f3df9d;text-shadow:0 0 28px rgba(201,168,76,.42)}
+.coverSub{max-width:620px;color:rgba(235,228,204,.92);font-size:15px;line-height:1.6;background:rgba(0,0,0,.36);padding:10px 14px;border:1px solid rgba(201,168,76,.20);border-radius:12px}
+.shake{animation:shK .28s linear infinite}
+@keyframes shK{0%{transform:translate(0,0)}20%{transform:translate(-2px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,-2px)}80%{transform:translate(1px,2px)}100%{transform:translate(0,0)}}
+@media(max-width:680px){
+  body{padding:12px}
+  header{position:relative;top:auto;flex-direction:column;align-items:flex-start}
+  .hMain{align-items:flex-start}
+  .headerImg{width:min(100%,260px);height:146px}
+  .hRight{align-items:flex-start}
+  .codeDisp{grid-template-columns:repeat(2,1fr)}
+  .card{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="startCover" id="startCover">
+  <div class="doorScene">
+    <div class="coverTitle">Raum 3 wartet</div>
+    <div class="bigDoor"><div class="doorQuestion">?</div></div>
+    <div class="coverSub">Hinter dieser TÃ¼r liegt der Sitzplan des Kinos. Sobald ihr eintretet, lÃ¤uft die Zeit.</div>
+    <button class="btn bS" onclick="enterRoom()">Raum betreten</button>
+  </div>
+</div>
+<div class="mysteryBg" aria-hidden="true">
+  <span class="glyph g1">?</span>
+  <span class="glyph g2">âŒ</span>
+  <span class="glyph g3">Â§</span>
+  <span class="glyph g4">?</span>
+  <span class="glyph g5">âœ¦</span>
+  <span class="mazeMark m1"></span>
+  <span class="mazeMark m2"></span>
+  <span class="mazeMark m3"></span>
+  <span class="lockMark"></span>
+</div>
+<div class="wrap" id="app">
+  <header>
+    <div class="hMain">
+      <div class="headerImg"><img class="cinemaPhoto" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIwIDEwODAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iS2lubyBtaXQgcm90ZW0gU2FhbCB1bmQgTGVpbndhbmQiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjZWlsaW5nIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Q4Y2ZhOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjZWZlNmJkIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ3YWxsIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzlmMjgyNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1YzE1MTciLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNlYXQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDEzMjM2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjU2IiBzdG9wLWNvbG9yPSIjOGUxNzFiIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMGMxMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ic2NyZWVuR2xvdyIgY3g9IjUwJSIgY3k9IjQyJSIgcj0iNTglIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmY2UxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2RlZDlhZSIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9ImdyYWluIj4KICAgICAgPGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii45IiBudW1PY3RhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+CiAgICAgIDxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9Ii4yIi8+CiAgICAgIDxmZUNvbXBvbmVudFRyYW5zZmVyPgogICAgICAgIDxmZUZ1bmNBIHR5cGU9InRhYmxlIiB0YWJsZVZhbHVlcz0iMCAuMTYiLz4KICAgICAgPC9mZUNvbXBvbmVudFRyYW5zZmVyPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IiMyMTA5MGIiLz4KICA8cGF0aCBkPSJNMCAwaDE5MjB2MjEyYy0zMDIgNDctNjI1IDY5LTk2MCA2OVMzMDIgMjU5IDAgMjEyeiIgZmlsbD0idXJsKCNjZWlsaW5nKSIvPgogIDxwYXRoIGQ9Ik0wIDBoNDIwbDExMiA2NjVIMHpNMTkyMCAwaC00MjBsLTExMiA2NjVoNTMyeiIgZmlsbD0idXJsKCN3YWxsKSIvPgogIDxwYXRoIGQ9Ik01MjAgMjU1aDg4MHYzODBINTIweiIgZmlsbD0iIzI0MTkxOCIvPgogIDxwYXRoIGQ9Ik01ODIgMjkxaDc1NnYyNzNINTgyeiIgZmlsbD0idXJsKCNzY3JlZW5HbG93KSIvPgogIDxwYXRoIGQ9Ik00ODAgMjUwaDU0djM4NGgtNTR6TTEzODYgMjUwaDU0djM4NGgtNTR6IiBmaWxsPSIjNmUxZDFiIi8+CiAgPHBhdGggZD0iTTAgNjQ5aDE5MjB2NDMxSDB6IiBmaWxsPSIjMTkwNzA4Ii8+CiAgPGcgc3Ryb2tlPSIjZDhjZmE4IiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii42NSI+CiAgICA8cGF0aCBkPSJNNDYgMHY2NzZNOTUgMHY2NTZNMTQ0IDB2NjM5TTE5MyAwdjYyNU0yNDIgMHY2MTJNMjkxIDB2NjAzTTM0MCAwdjU5NCIvPgogICAgPHBhdGggZD0iTTE4NzQgMHY2NzZNMTgyNSAwdjY1Nk0xNzc2IDB2NjM5TTE3MjcgMHY2MjVNMTY3OCAwdjYxMk0xNjI5IDB2NjAzTTE1ODAgMHY1OTQiLz4KICA8L2c+CiAgPGcgZmlsbD0iI2Y1ZWZjYiIgb3BhY2l0eT0iLjg4Ij4KICAgIDxjaXJjbGUgY3g9IjM1OCIgY3k9IjQwIiByPSIxNiIvPjxjaXJjbGUgY3g9IjQ2OCIgY3k9Ijc4IiByPSIxNCIvPjxjaXJjbGUgY3g9IjU5NSIgY3k9IjEyNCIgcj0iMTIiLz4KICAgIDxjaXJjbGUgY3g9Ijc0MyIgY3k9IjE2MCIgcj0iMTAiLz48Y2lyY2xlIGN4PSI5MTIiIGN5PSIxNzciIHI9IjkiLz48Y2lyY2xlIGN4PSIxMDc1IiBjeT0iMTY4IiByPSI5Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMjI1IiBjeT0iMTM5IiByPSIxMSIvPjxjaXJjbGUgY3g9IjEzOTIiIGN5PSI4OCIgcj0iMTQiLz48Y2lyY2xlIGN4PSIxNTMxIiBjeT0iNDYiIHI9IjE2Ii8+CiAgPC9nPgogIDxnIGZpbGw9IiMyNTIwMmEiPgogICAgPHBhdGggZD0iTTExMCAzNDBoNTRsMjIgMjR2NDZoLTc2ek0xNzM2IDM0MGg1NGwyMiAyNHY0NmgtNzZ6Ii8+CiAgICA8cmVjdCB4PSI5NCIgeT0iMzcwIiB3aWR0aD0iODQiIGhlaWdodD0iNTUiIHJ4PSI4Ii8+PHJlY3QgeD0iMTcyMCIgeT0iMzcwIiB3aWR0aD0iODQiIGhlaWdodD0iNTUiIHJ4PSI4Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0zNTAgNjEyaDEyMjBsOTAgMTI2SDI2MHoiIGZpbGw9IiM0NTEwMTUiLz4KICA8ZyBzdHJva2U9IiNiZmFlN2EiIHN0cm9rZS13aWR0aD0iNCIgb3BhY2l0eT0iLjc4Ij4KICAgIDxwYXRoIGQ9Ik0zNjUgNjE1bC0xMjYgMTQ1TTE1NTUgNjE1bDEyNiAxNDUiLz4KICAgIDxwYXRoIGQ9Ik0zODAgNjUwaDExNjBNMzM1IDcwMGgxMjUwIi8+CiAgPC9nPgogIDxnPgogICAgPGcgZmlsbD0idXJsKCNzZWF0KSIgc3Ryb2tlPSIjNjMxMDE2IiBzdHJva2Utd2lkdGg9IjUiPgogICAgICA8cGF0aCBkPSJNODYgNjc4YzAtMjQgMTgtMzggNDQtMzZsNzAgNWMyNCAyIDM5IDE5IDM0IDQybC0xMCA0OEg4OHoiLz4KICAgICAgPHBhdGggZD0iTTI0OCA2NjljMC0yNCAxOC0zOCA0NC0zNmw3MCA1YzI0IDIgMzkgMTkgMzQgNDJsLTEwIDQ4SDI1MHoiLz4KICAgICAgPHBhdGggZD0iTTQxMCA2NjBjMC0yNCAxOC0zOCA0NC0zNmw3MCA1YzI0IDIgMzkgMTkgMzQgNDJsLTEwIDQ4SDQxMnoiLz4KICAgICAgPHBhdGggZD0iTTU3MiA2NTNjMC0yNCAxOC0zOCA0NC0zNmw3MCA1YzI0IDIgMzkgMTkgMzQgNDJsLTEwIDQ4SDU3NHoiLz4KICAgICAgPHBhdGggZD0iTTczNCA2NDljMC0yNCAxOC0zOCA0NC0zNmw3MCA1YzI0IDIgMzkgMTkgMzQgNDJsLTEwIDQ4SDczNnoiLz4KICAgICAgPHBhdGggZD0iTTg5NiA2NDhjMC0yNCAxOC0zOCA0NC0zNmw3MCA1YzI0IDIgMzkgMTkgMzQgNDJsLTEwIDQ4SDg5OHoiLz4KICAgICAgPHBhdGggZD0iTTEwNTggNjQ5YzAtMjQgMTgtMzggNDQtMzZsNzAgNWMyNCAyIDM5IDE5IDM0IDQybC0xMCA0OGgtMTM2eiIvPgogICAgICA8cGF0aCBkPSJNMTIyMCA2NTNjMC0yNCAxOC0zOCA0NC0zNmw3MCA1YzI0IDIgMzkgMTkgMzQgNDJsLTEwIDQ4aC0xMzZ6Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMzgyIDY2MGMwLTI0IDE4LTM4IDQ0LTM2bDcwIDVjMjQgMiAzOSAxOSAzNCA0MmwtMTAgNDhoLTEzNnoiLz4KICAgICAgPHBhdGggZD0iTTE1NDQgNjY5YzAtMjQgMTgtMzggNDQtMzZsNzAgNWMyNCAyIDM5IDE5IDM0IDQybC0xMCA0OGgtMTM2eiIvPgogICAgICA8cGF0aCBkPSJNMTcwNiA2NzhjMC0yNCAxOC0zOCA0NC0zNmw3MCA1YzI0IDIgMzkgMTkgMzQgNDJsLTEwIDQ4aC0xMzZ6Ii8+CiAgICAgIDxwYXRoIGQ9Ik0tMzAgNzg0YzAtMzAgMjMtNDkgNTctNDdsOTcgN2MzMiAyIDUyIDI0IDQ2IDU0bC0xMyA3MUgtMjd6Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xODIgNzcxYzAtMzAgMjMtNDkgNTctNDdsOTcgN2MzMiAyIDUyIDI0IDQ2IDU0bC0xMyA3MUgxODV6Ii8+CiAgICAgIDxwYXRoIGQ9Ik0zOTQgNzU5YzAtMzAgMjMtNDkgNTctNDdsOTcgN2MzMiAyIDUyIDI0IDQ2IDU0bC0xMyA3MUgzOTd6Ii8+CiAgICAgIDxwYXRoIGQ9Ik02MDYgNzQ4YzAtMzAgMjMtNDkgNTctNDdsOTcgN2MzMiAyIDUyIDI0IDQ2IDU0bC0xMyA3MUg2MDl6Ii8+CiAgICAgIDxwYXRoIGQ9Ik04MTggNzQyYzAtMzAgMjMtNDkgNTctNDdsOTcgN2MzMiAyIDUyIDI0IDQ2IDU0bC0xMyA3MUg4MjF6Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMDMwIDc0MmMwLTMwIDIzLTQ5IDU3LTQ3bDk3IDdjMzIgMiA1MiAyNCA0NiA1NGwtMTMgNzFoLTE4NHoiLz4KICAgICAgPHBhdGggZD0iTTEyNDIgNzQ4YzAtMzAgMjMtNDkgNTctNDdsOTcgN2MzMiAyIDUyIDI0IDQ2IDU0bC0xMyA3MWgtMTg0eiIvPgogICAgICA8cGF0aCBkPSJNMTQ1NCA3NTljMC0zMCAyMy00OSA1Ny00N2w5NyA3YzMyIDIgNTIgMjQgNDYgNTRsLTEzIDcxaC0xODR6Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xNjY2IDc3MWMwLTMwIDIzLTQ5IDU3LTQ3bDk3IDdjMzIgMiA1MiAyNCA0NiA1NGwtMTMgNzFoLTE4NHoiLz4KICAgICAgPHBhdGggZD0iTS03OCA5MjNjMC00MiAzMi02OCA3OC02NWwxMzIgMTBjNDQgMyA3MiAzNCA2NCA3NmwtMTggMTAwSC03NHoiLz4KICAgICAgPHBhdGggZD0iTTIwOCA5MDVjMC00MiAzMi02OCA3OC02NWwxMzIgMTBjNDQgMyA3MiAzNCA2NCA3NmwtMTggMTAwSDIxMnoiLz4KICAgICAgPHBhdGggZD0iTTQ5NCA4ODljMC00MiAzMi02OCA3OC02NWwxMzIgMTBjNDQgMyA3MiAzNCA2NCA3NmwtMTggMTAwSDQ5OHoiLz4KICAgICAgPHBhdGggZD0iTTc4MCA4NzhjMC00MiAzMi02OCA3OC02NWwxMzIgMTBjNDQgMyA3MiAzNCA2NCA3NmwtMTggMTAwSDc4NHoiLz4KICAgICAgPHBhdGggZD0iTTEwNjYgODc4YzAtNDIgMzItNjggNzgtNjVsMTMyIDEwYzQ0IDMgNzIgMzQgNjQgNzZsLTE4IDEwMGgtMjUyeiIvPgogICAgICA8cGF0aCBkPSJNMTM1MiA4ODljMC00MiAzMi02OCA3OC02NWwxMzIgMTBjNDQgMyA3MiAzNCA2NCA3NmwtMTggMTAwaC0yNTJ6Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xNjM4IDkwNWMwLTQyIDMyLTY4IDc4LTY1bDEzMiAxMGM0NCAzIDcyIDM0IDY0IDc2bC0xOCAxMDBoLTI1MnoiLz4KICAgIDwvZz4KICA8L2c+CiAgPHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iMTA4MCIgZmlsdGVyPSJ1cmwoI2dyYWluKSIgb3BhY2l0eT0iLjUiLz4KICA8cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiBmaWxsPSJub25lIi8+Cjwvc3ZnPgo=" alt="Kino mit rotem Saal und Leinwand"></div>
+      <div class="hLeft">
+        <div class="hTitle">Raum 3: SitzplÃ¤tze im Kino</div>
+        <div class="hSub">20 Minuten Zeit. LÃ¶st A bis F, Ã¶ffnet die Siegel und knackt die letzte Schlossziffer.</div>
+      </div>
+    </div>
+    <div class="hRight">
+      <div class="chip"><span class="dot" id="dot"></span><span id="state">GRÃœNER BEREICH</span></div>
+      <div class="timerD" id="timer">20:00</div>
+    </div>
+  </header>
+
+  <div class="fuseBox">
+    <div class="fuseTop">
+      <div class="fuseLabel">Zeitfenster</div>
+      <div class="fuseLabel">Countdown aktiv</div>
+    </div>
+    <div class="fuseTrack"><div class="fuseBar" id="fuseBar"></div></div>
+    <div class="fuseMarks"><span class="mS">20:00</span><span class="mS">12:00</span><span class="mA">06:00</span><span class="mE">00:00</span></div>
+  </div>
+
+  <section class="card mission">
+    <div class="roomIntro">
+      <div class="roomIntroText">
+        <span class="roomTag"><span class="gsig"></span> Versiegelter Sitzplan</span>
+        <h2>Aufgabe</h2>
+        <p>Ein Kino bereitet sich auf eine Filmvorstellung vor. In jeder Reihe stehen gleich viele SitzplÃ¤tze.</p>
+        <p>Die Tabelle zeigt, wie viele SitzplÃ¤tze es insgesamt gibt.</p>
+      </div>
+    </div>
+    <div class="miniTask"><strong>RÃ¤tselprotokoll:</strong> Bearbeitet die Teilaufgaben der Reihe nach. Jedes richtige Ergebnis lÃ¶st ein Siegel und gibt eine Ziffer frei.</div>
+    <div class="tableWrap" aria-label="Tabelle SitzplÃ¤tze im Kino">
+      <table>
+        <tr><th>Anzahl Reihen</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td></tr>
+        <tr><th>Anzahl SitzplÃ¤tze</th><td>24</td><td>48</td><td>72</td><td>96</td><td>120</td></tr>
+      </table>
+    </div>
+    <div class="codeIntro">Tresoranzeige: Nach jeder richtig gelÃ¶sten Teilaufgabe erscheint hier die passende LÃ¶sungsziffer. Diese Ziffern braucht ihr spÃ¤ter fÃ¼r den goldenen Tresor.</div>
+    <div class="codeDisp">
+      <div class="codeCell"><div class="codeLabel">A</div><div class="codeVal" id="digitA">?</div></div>
+      <div class="codeCell"><div class="codeLabel">B</div><div class="codeVal" id="digitB">?</div></div>
+      <div class="codeCell"><div class="codeLabel">C</div><div class="codeVal" id="digitC">?</div></div>
+      <div class="codeCell"><div class="codeLabel">D</div><div class="codeVal" id="digitD">?</div></div>
+      <div class="codeCell"><div class="codeLabel">E</div><div class="codeVal" id="digitE">?</div></div>
+      <div class="codeCell"><div class="codeLabel">F</div><div class="codeVal" id="digitF">?</div></div>
+    </div>
+  </section>
+
+  <section class="card stage open" id="stageA">
+    <span class="roomTag"><span class="gsig"></span> Teilaufgabe A</span>
+    <h2>SitzplÃ¤tze bei 8 Reihen</h2>
+    <p>Wie viele SitzplÃ¤tze gibt es bei 8 Reihen?</p>
+    <div class="helpBtns">
+      <button class="btn bG" onclick="toggleHelp('helpA1')">Hilfe 1</button>
+      <button class="btn bG" onclick="toggleHelp('helpA2')">Hilfe 2</button>
+    </div>
+    <div class="helpPanel" id="helpA1">Suche in der oberen Tabellenzeile die 8 und lies darunter weiter.</div>
+    <div class="helpPanel" id="helpA2">Die gesuchte Zahl steht in derselben Spalte wie die 8 Reihen.</div>
+    <div class="row">
+      <div class="field"><label for="inputA">SitzplÃ¤tze</label><input id="inputA" type="number" inputmode="numeric"></div>
+      <button class="btn bP" onclick="checkA()">PrÃ¼fen</button>
+    </div>
+    <div class="msg" id="msgA">Status: Teilaufgabe A ist aktiv.</div>
+  </section>
+
+  <section class="card stage" id="stageB">
+    <span class="roomTag"><span class="gsig"></span> Teilaufgabe B</span>
+    <h2>Dreisatz fÃ¼r 27 Reihen</h2>
+    <p>Das Kino hat insgesamt 27 Reihen. Berechne mithilfe des Dreisatzes, wie viele SitzplÃ¤tze es insgesamt gibt.</p>
+    <div class="helpBtns">
+      <button class="btn bG" onclick="toggleHelp('helpB1')">Hilfe 1</button>
+      <button class="btn bG" onclick="toggleHelp('helpB2')">Hilfe 2</button>
+    </div>
+    <div class="helpPanel" id="helpB1">Bestimme zuerst, wie viele SitzplÃ¤tze zu einer einzigen Reihe gehÃ¶ren.</div>
+    <div class="helpPanel" id="helpB2">Nutze danach die Anzahl der Reihen aus der Aufgabenstellung als Multiplikator.</div>
+    <div class="row">
+      <div class="field"><label for="inputB">SitzplÃ¤tze insgesamt</label><input id="inputB" type="number" inputmode="numeric"></div>
+      <button class="btn bP" onclick="checkB()">PrÃ¼fen</button>
+    </div>
+    <div class="msg" id="msgB">Status: warte auf Freischaltung.</div>
+  </section>
+
+  <section class="card stage" id="stageC">
+    <span class="roomTag"><span class="gsig"></span> Teilaufgabe C</span>
+    <h2>Reihen bei 180 SitzplÃ¤tzen</h2>
+    <p>Ein Kino hat insgesamt 180 SitzplÃ¤tze. Wie viele Reihen hat das Kino?</p>
+    <div class="helpBtns">
+      <button class="btn bG" onclick="toggleHelp('helpC1')">Hilfe 1</button>
+      <button class="btn bG" onclick="toggleHelp('helpC2')">Hilfe 2</button>
+    </div>
+    <div class="helpPanel" id="helpC1">Hier ist die Gesamtzahl der SitzplÃ¤tze gegeben. Gesucht ist die Anzahl der Reihen.</div>
+    <div class="helpPanel" id="helpC2">Teile die Gesamtzahl durch die SitzplÃ¤tze pro Reihe.</div>
+    <div class="row">
+      <div class="field"><label for="inputC">Anzahl Reihen</label><input id="inputC" type="number" inputmode="numeric"></div>
+      <button class="btn bP" onclick="checkC()">PrÃ¼fen</button>
+    </div>
+    <div class="msg" id="msgC">Status: warte auf Freischaltung.</div>
+  </section>
+
+  <section class="card stage" id="stageD">
+    <span class="roomTag"><span class="gsig"></span> Teilaufgabe D</span>
+    <h2>Term fÃ¼r x Reihen</h2>
+    <p>Gib einen Term an, mit dem man die Anzahl der SitzplÃ¤tze fÃ¼r x Reihen berechnen kann.</p>
+    <div class="helpBtns">
+      <button class="btn bG" onclick="toggleHelp('helpD1')">Hilfe 1</button>
+      <button class="btn bG" onclick="toggleHelp('helpD2')">Hilfe 2</button>
+    </div>
+    <div class="helpPanel" id="helpD1">Der Term besteht aus der Anzahl der SitzplÃ¤tze pro Reihe und der Variablen x.</div>
+    <div class="helpPanel" id="helpD2">Schreibe den festen Faktor direkt vor das x oder mit einem Malzeichen.</div>
+    <div class="row">
+      <div class="field"><label for="inputD">Term</label><input id="inputD" type="text" placeholder="z. B. 8x"></div>
+      <button class="btn bP" onclick="checkD()">PrÃ¼fen</button>
+    </div>
+    <div class="msg" id="msgD">Status: warte auf Freischaltung.</div>
+  </section>
+
+  <section class="card stage" id="stageE">
+    <span class="roomTag"><span class="gsig"></span> Teilaufgabe E</span>
+    <h2>Aussagen prÃ¼fen</h2>
+    <p>Entscheide, ob die Aussagen richtig oder falsch sind. WÃ¤hle alle richtigen Aussagen aus.</p>
+    <div class="helpBtns">
+      <button class="btn bG" onclick="toggleHelp('helpE1')">Hilfe 1</button>
+      <button class="btn bG" onclick="toggleHelp('helpE2')">Hilfe 2</button>
+    </div>
+    <div class="helpPanel" id="helpE1">PrÃ¼fe jede Aussage einzeln mit der Regel aus dem Term.</div>
+    <div class="helpPanel" id="helpE2">Achte besonders darauf, ob sich Reihen und SitzplÃ¤tze im gleichen VerhÃ¤ltnis verÃ¤ndern.</div>
+    <label class="choice"><input type="checkbox" name="e" value="1">Verdoppelt man die Anzahl der Reihen, verdoppelt sich auch die Anzahl der SitzplÃ¤tze.</label>
+    <label class="choice"><input type="checkbox" name="e" value="2">Bei 5 Reihen gibt es 100 SitzplÃ¤tze.</label>
+    <label class="choice"><input type="checkbox" name="e" value="3">Bei 1 Reihe gibt es 24 SitzplÃ¤tze.</label>
+    <label class="choice"><input type="checkbox" name="e" value="4">15 Reihen haben mehr als 150 SitzplÃ¤tze.</label>
+    <button class="btn bP" onclick="checkE()">PrÃ¼fen</button>
+    <div class="msg" id="msgE">Status: warte auf Freischaltung.</div>
+  </section>
+
+  <section class="card stage" id="stageF">
+    <span class="roomTag"><span class="gsig"></span> Teilaufgabe F</span>
+    <h2>Sondervorstellung</h2>
+    <p>FÃ¼r eine Sondervorstellung werden 9 Reihen aufgebaut. In jeder Reihe bleiben jedoch 3 PlÃ¤tze frei. Wie viele PlÃ¤tze kÃ¶nnen besetzt werden?</p>
+    <div class="helpBtns">
+      <button class="btn bG" onclick="toggleHelp('helpF1')">Hilfe 1</button>
+      <button class="btn bG" onclick="toggleHelp('helpF2')">Hilfe 2</button>
+    </div>
+    <div class="helpPanel" id="helpF1">Berechne zuerst, wie viele PlÃ¤tze es ohne freie PlÃ¤tze bei 9 Reihen gÃ¤be.</div>
+    <div class="helpPanel" id="helpF2">Die freien PlÃ¤tze entstehen in jeder Reihe. Ziehe sie daher fÃ¼r alle 9 Reihen ab.</div>
+    <div class="row">
+      <div class="field"><label for="inputF">Besetzbare PlÃ¤tze</label><input id="inputF" type="number" inputmode="numeric"></div>
+      <button class="btn bP" onclick="checkF()">PrÃ¼fen</button>
+    </div>
+    <div class="msg" id="msgF">Status: warte auf Freischaltung.</div>
+  </section>
+
+  <section class="card stage" id="stageFinal">
+    <span class="roomTag"><span class="gsig"></span> Goldener Tresor</span>
+    <h2>Letzte Schlossziffer entschlÃ¼sseln</h2>
+    <p>Setze die gefundenen Ziffern A bis F in den Term ein.</p>
+    <div class="helpBtns">
+      <button class="btn bG" onclick="toggleHelp('helpFinal1')">Hilfe 1</button>
+      <button class="btn bG" onclick="toggleHelp('helpFinal2')">Hilfe 2</button>
+    </div>
+    <div class="helpPanel" id="helpFinal1">Setze nur die freigeschalteten Ziffern ein, nicht die groÃŸen Ergebnisse aus den Aufgaben.</div>
+    <div class="helpPanel" id="helpFinal2">Rechne zuerst die Malaufgaben im Term und fasse danach alles der Reihe nach zusammen.</div>
+    <div class="mathBox"><div class="term">T(A,B,C,D,E,F) = 2A + B - C + D - E + F - 3</div></div>
+    <div class="row">
+      <div class="field"><label for="finalInput">Ergebnis von T</label><input id="finalInput" type="number" inputmode="numeric" min="1" max="9"></div>
+      <button class="btn bS" onclick="checkFinal()">Schloss Ã¶ffnen</button>
+    </div>
+    <div class="msg" id="msgFinal">Status: Die letzte Rechnung ist gesperrt, bis A bis F gelÃ¶st sind.</div>
+  </section>
+</div>
+
+<div class="overlay" id="successOv">
+  <div class="ovCard">
+    <div class="ovTitle good">Mission erfolgreich</div>
+    <div class="ovText" id="successText">Ihr habt Raum 3 geÃ¶ffnet. Die Schlossziffer lautet 8.</div>
+    <div class="row"><button class="btn bS" onclick="closeSuccess()">Okay</button></div>
+  </div>
+</div>
+
+<div class="confettiLayer" id="confettiLayer"></div>
+
+<div class="overlay" id="failOv">
+  <div class="ovCard fail">
+    <div class="ovTitle bad">Zeit abgelaufen</div>
+    <div class="ovText">Du hast den Escape Room leider nicht in der vorgegebenen Zeit geschafft. Trotzdem: Jede richtige Teilaufgabe hat euch nÃ¤her an den Code gebracht. Atmet kurz durch, schaut euch eure besten Ideen an und startet mit neuem Plan noch einmal.</div>
+    <div class="row"><button class="btn bG" onclick="location.reload()">Noch einmal versuchen</button></div>
+  </div>
+</div>
+
+<script>
+const TOTAL=20*60;
+let sec=TOTAL;
+let solved={A:false,B:false,C:false,D:false,E:false,F:false};
+let digits={A:2,B:7,C:4,D:9,E:6,F:1};
+let timerHandle=null;
+let started=false;
+const $=id=>document.getElementById(id);
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function setMsg(id,kind,text){const el=$(id);el.className="msg"+(kind?" "+kind:"");el.textContent=text;}
+function showStage(letter){
+  const el=$("stage"+letter);
+  el.classList.add("open");
+  el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function toggleHelp(id){
+  const el=$(id);
+  if(el) el.classList.toggle("open");
+}
+function revealDigit(letter){
+  const el=$("digit"+letter);
+  el.textContent=digits[letter];
+  el.classList.add("rev");
+}
+function norm(v){return String(v||"").trim().toLowerCase().replace(/\s/g,"").replace(",",".").replace("Â·","*");}
+function updateTimer(){
+  $("timer").textContent=fmt(sec);
+  $("fuseBar").style.transform="scaleX("+Math.max(0,sec/TOTAL)+")";
+  const dot=$("dot"),bar=$("fuseBar"),state=$("state"),app=$("app");
+  bar.classList.remove("orange","red");
+  app.classList.toggle("shake",sec<=180&&sec>0);
+  if(sec>12*60){
+    dot.style.cssText="background:var(--green);box-shadow:0 0 9px var(--green)";
+    state.textContent="GRÃœNER BEREICH";
+  }else if(sec>6*60){
+    bar.classList.add("orange");
+    dot.style.cssText="background:var(--amber);box-shadow:0 0 10px var(--amber)";
+    state.textContent="ORANGE BEREICH";
+  }else{
+    bar.classList.add("red");
+    dot.style.cssText="background:var(--red);box-shadow:0 0 12px var(--red)";
+    state.textContent=sec<=180?"KRITISCH":"ROTER BEREICH";
+  }
+}
+function tick(){
+  if(!started)return;
+  sec--;
+  updateTimer();
+  if(sec<=0) failRoom();
+}
+function enterRoom(){
+  started=true;
+  $("startCover").classList.add("hide");
+  clearInterval(timerHandle);
+  timerHandle=setInterval(tick,1000);
+  updateTimer();
+}
+function failRoom(){
+  clearInterval(timerHandle);
+  $("app").classList.remove("shake");
+  document.querySelectorAll("input,button").forEach(el=>{if(!el.closest(".overlay"))el.disabled=true;});
+  $("failOv").classList.add("show");
+}
+function done(letter,msgId,next){
+  solved[letter]=true;
+  const current=$("stage"+letter);
+  if(current){
+    current.classList.add("solved");
+    current.querySelectorAll("input").forEach(el=>el.disabled=true);
+    current.querySelectorAll("button.bP").forEach(el=>el.disabled=true);
+  }
+  revealDigit(letter);
+  setMsg(msgId,"ok","Korrekt. Die LÃ¶sungsziffer fÃ¼r "+letter+" ist "+digits[letter]+".");
+  if(next) showStage(next);
+}
+function checkA(){
+  if(Number($("inputA").value)===96) done("A","msgA","B");
+  else setMsg("msgA","err","Noch nicht. Lies in der Tabelle die Spalte zu 8 Reihen genau ab.");
+}
+function checkB(){
+  if(Number($("inputB").value)===324) done("B","msgB","C");
+  else setMsg("msgB","err","Noch nicht. Bestimme zuerst die SitzplÃ¤tze pro Reihe und nutze dann 27 Reihen.");
+}
+function checkC(){
+  if(Number($("inputC").value)===15) done("C","msgC","D");
+  else setMsg("msgC","err","Noch nicht. Teile die 180 SitzplÃ¤tze durch die SitzplÃ¤tze pro Reihe.");
+}
+function checkD(){
+  const v=norm($("inputD").value);
+  const ok=["12x","12*x","x*12"].includes(v);
+  if(ok) done("D","msgD","E");
+  else setMsg("msgD","err","Noch nicht. Der Term braucht den festen Wert pro Reihe und die Variable x.");
+}
+function checkE(){
+  const checked=[...document.querySelectorAll("input[name=e]:checked")].map(el=>el.value).sort().join(",");
+  if(checked==="1,4") done("E","msgE","F");
+  else setMsg("msgE","err","Noch nicht. PrÃ¼fe jede Aussage mit der gleichen Regel und wÃ¤hle nur die richtigen an.");
+}
+function checkF(){
+  if(Number($("inputF").value)===81) done("F","msgF","Final");
+  else setMsg("msgF","err","Noch nicht. Rechne erst alle PlÃ¤tze bei 9 Reihen und ziehe dann alle freien PlÃ¤tze ab.");
+}
+function checkFinal(){
+  if(!Object.values(solved).every(Boolean)){setMsg("msgFinal","err","Erst A bis F lÃ¶sen.");return;}
+  const answer=Number($("finalInput").value);
+  if(answer===8){
+    clearInterval(timerHandle);
+    $("app").classList.remove("shake");
+    $("successText").textContent="Ihr habt Raum 3 geÃ¶ffnet. Die letzte Schlossziffer lautet 8. Restzeit: "+fmt(sec)+".";
+    startConfetti();
+    $("successOv").classList.add("show");
+  }else{
+    setMsg("msgFinal","err","Der Term ergibt noch nicht die richtige Schlossziffer. PrÃ¼fe die eingesetzten Tresorziffern A bis F.");
+  }
+}
+function startConfetti(){
+  const layer=$("confettiLayer");
+  const colors=["#25D07A","#F0A020","#D83A3A","#22C4D8","#C9A84C","#DDE0F5"];
+  layer.innerHTML="";
+  for(let i=0;i<120;i++){
+    const piece=document.createElement("span");
+    piece.className="confettiPiece";
+    piece.style.left=Math.random()*100+"vw";
+    piece.style.background=colors[i%colors.length];
+    piece.style.animationDuration=(3+Math.random()*3)+"s";
+    piece.style.animationDelay=(Math.random()*1.6)+"s";
+    piece.style.transform="rotate("+Math.random()*180+"deg)";
+    layer.appendChild(piece);
+  }
+  setTimeout(()=>{layer.innerHTML="";},7200);
+}
+function closeSuccess(){
+  $("successOv").classList.remove("show");
+}
+updateTimer();
+</script>
+</body>
+</html>
+
